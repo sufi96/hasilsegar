@@ -6,11 +6,19 @@ HasilSegar is a B2B marketplace that connects Cameron Highlands vegetable farms 
 
 This repository holds the **medium-fidelity clickable prototype** for a software engineering course project. It is a visual and functional blueprint, not the production (Laravel) build.
 
+### ▶ [Open the live prototype](https://sufi96.github.io/hasilsegar/)
+
+Runs in any browser, on laptop or phone. Nothing to install.
+
 ![Role login page](docs/screenshots/01-login.png)
 
 ---
 
 ## Quick start
+
+**Online:** open https://sufi96.github.io/hasilsegar/
+
+**Offline:**
 
 1. Clone or download the repository.
 2. Double-click `index.html`; it opens in Chrome or Edge.
@@ -198,7 +206,7 @@ flowchart TB
 | Stage | What |
 |---|---|
 | **v1.0.0 (this release)** | Clickable prototype: role login, shared data across tabs, business plan rules, packages, subscriptions, chat, complaints, QR trace, KPIs |
-| Next | Online shared data (e.g. Supabase) behind `js/store.js`, so phones and laptops join the same demo live; hosted link (GitHub Pages) |
+| Next | Online shared data (e.g. Supabase) behind `js/store.js`, so phones and laptops join the same demo live |
 | MVP | Laravel + MySQL PWA in seven increments (52-week launch project) |
 | Year 2–3 | Planting suggestions, AI crop advice (Farm insights plan), IoT farm sensors |
 
