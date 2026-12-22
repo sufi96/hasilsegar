@@ -1,0 +1,2 @@
+@props(['crop', 'photo' => true])
+<span {{ $attributes->class('inline-flex items-center gap-3') }}>@if ($photo)<img src="/img/crops/{{ $crop->slug }}-s.webp" alt="" width="44" height="44" class="size-11 shrink-0 rounded-md object-cover" loading="lazy">@endif<span><span class="font-semibold">{{ $crop->name }}</span>@if ($crop->name !== $crop->name_en)<span class="block text-sm leading-tight font-normal text-muted">{{ $crop->name_en }}</span>@endif</span></span>

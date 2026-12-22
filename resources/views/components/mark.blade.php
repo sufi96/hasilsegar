@@ -1,0 +1,2 @@
+@props(['dark' => true])
+<svg {{ $attributes->merge(['class' => 'size-9']) }} viewBox="5 3 55 58" aria-hidden="true" focusable="false"><path fill="{{ $dark ? '#fff' : '#0f4526' }}" d="M8 6h13v52H8zM43 30h13v28H43z"/><path fill="{{ $dark ? '#ffd62e' : '#1e7a3c' }}" d="M21 40C21 20 34 7 57 6 57 27 44 40 21 40z"/><path stroke="{{ $dark ? '#0b3019' : '#fff' }}" stroke-width="3" fill="none" d="M21 40 43 19"/></svg>

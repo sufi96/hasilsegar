@@ -1,0 +1,2 @@
+@props(['delivery', 'cutoff'])
+<p {{ $attributes->class('flex flex-wrap items-center gap-x-6 gap-y-1') }}><span class="flex items-center gap-2"><x-icon name="truck" class="size-6 text-leaf" /><span>Delivery <b>{{ $delivery->format('D j M') }}</b></span></span><span class="flex items-center gap-2"><x-icon name="clock-countdown" class="size-6 text-leaf" /><span>Order before <b>{{ $cutoff->format('D j M, g:i a') }}</b></span></span></p>

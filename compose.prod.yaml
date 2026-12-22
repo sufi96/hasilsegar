@@ -1,0 +1,106 @@
+# Server setup. Sized to fit a machine with 2 CPUs and 2 GB of memory.
+name: hasilsegar
+
+x-app: &app
+  image: hasilsegar:latest
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &env
+    APP_NAME: HasilSegar
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Set APP_KEY in .env}
+    APP_URL: ${APP_URL:?Set APP_URL in .env}
+    APP_TIMEZONE: Asia/Kuala_Lumpur
+    DEMO_MODE: ${DEMO_MODE:-false}
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: warning
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: 3306
+    DB_DATABASE: hasilsegar
+    DB_USERNAME: hasilsegar
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+  volumes:
+    - uploads:/app/storage/app
+  logging: &logs
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  app:
+    <<: *app
+    build: .
+    command: web
+    # Only this machine can reach it. Point your reverse proxy or tunnel here.
+    ports: ["${APP_BIND:-127.0.0.1:8080}:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 512m
+    networks: [front, back]
+
+  scheduler:
+    <<: *app
+    command: scheduler
+    depends_on:
+      app: { condition: service_healthy }
+    healthcheck: { disable: true }
+    mem_limit: 256m
+    networks: [back]
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max-connections=40
+      - --skip-log-bin
+      - --mysqlx=OFF
+    environment:
+      MYSQL_DATABASE: hasilsegar
+      MYSQL_USER: hasilsegar
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      TZ: Asia/Kuala_Lumpur
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -uhasilsegar hasilsegar -e 'select 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    mem_limit: 640m
+    logging: *logs
+    networks: [back]
+
+  # Optional, for a server with no proxy yet: docker compose -f compose.prod.yaml --profile https up -d
+  https:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./docker/https/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      app: { condition: service_healthy }
+    mem_limit: 96m
+    logging: *logs
+    networks: [front]
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  db:
+  uploads:
+  caddy:

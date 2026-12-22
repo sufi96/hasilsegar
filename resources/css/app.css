@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Archivo Variable', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+    --color-ink: #15231a;
+    --color-muted: #55645a;
+    --color-line: #d5ddd3;
+    --color-tint: #eef4eb;
+    --color-leaf: #1e7a3c;
+    --color-leaf-dark: #0f4526;
+    --color-leaf-deep: #0b3019;
+    --color-price: #ffd62e;
+    --color-warn: #7a4a00;
+    --color-warn-tint: #fff1cf;
+    --color-bad: #b3261a;
+    --color-bad-tint: #fde9e5;
+    --breakpoint-lg: 62rem;
+}
+
+[x-cloak] { display: none !important; }
+
+@layer base {
+    html { scroll-padding-top: 5rem; }
+    body { @apply bg-white text-base leading-normal text-ink; font-stretch: 100%; }
+    h1, h2, h3, .head { font-stretch: 76%; font-weight: 750; line-height: 1.1; letter-spacing: 0; word-spacing: 0.09em; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    a, button, summary, input, select { touch-action: manipulation; }
+    :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+    .on-dark :focus-visible { outline-color: var(--color-price); box-shadow: none; }
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+    .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+    /* Buttons: one solid button per task, the rest are outlined or plain text. */
+    .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-ink/25 bg-white px-4 font-semibold whitespace-nowrap text-ink hover:border-ink; }
+    .btn svg { @apply size-5 shrink-0; }
+    .btn-primary { @apply border-leaf bg-leaf text-white hover:border-leaf-dark hover:bg-leaf-dark; }
+    .btn-big { @apply min-h-14 px-6 text-lg; }
+    .btn-text { @apply border-transparent bg-transparent px-2 underline decoration-ink/30 underline-offset-4 hover:border-transparent hover:decoration-ink; }
+    .btn:disabled { @apply cursor-not-allowed border-line bg-line text-muted; }
+    .btn[data-loading] { @apply pointer-events-none opacity-60; }
+
+    .field { @apply block min-h-11 w-full rounded-md border-2 border-[#7f8d83] bg-white px-3 text-ink focus:border-leaf focus:outline-none; }
+    .field[type='file'] { @apply py-2; }
+    .field[aria-invalid='true'] { @apply border-bad; }
+    .choice { @apply flex min-h-12 cursor-pointer items-center gap-3 border-b border-line py-2 last:border-b-0; }
+    .choice input, .check { @apply size-5 shrink-0 accent-leaf; }
+
+    /* Status words */
+    .tag { @apply inline-flex items-center gap-1 rounded-sm bg-tint px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-ink; }
+    .tag-good { @apply bg-[#d9eed8] text-leaf-dark; }
+    .tag-warn { @apply bg-warn-tint text-warn; }
+    .tag-bad { @apply bg-bad-tint text-bad; }
+
+    .panel { @apply rounded-lg bg-tint p-4 sm:p-6; }
+    .note { @apply flex items-start gap-3 rounded-md bg-tint px-4 py-3; }
+    .note svg { @apply mt-0.5 size-5 shrink-0; }
+    .note-good { @apply bg-[#d9eed8] text-leaf-dark; }
+    .note-warn { @apply bg-warn-tint text-warn; }
+    .note-bad { @apply bg-bad-tint text-bad; }
+    .link { @apply font-semibold text-leaf-dark underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf-dark; }
+
+    .rows > * { @apply border-b border-line py-3; }
+    .rows > *:last-child { @apply border-b-0; }
+    .table { display: table; @apply w-full text-left; }
+    .table th { @apply border-b-2 border-ink/70 py-2 pr-4 align-bottom text-sm font-semibold text-muted last:pr-0; }
+    .table td { @apply border-b border-line py-3 pr-4 align-top last:pr-0; }
+    .table .sum td { @apply border-b-0 border-t-2 border-t-ink/70 text-lg font-bold; }
+    .num { @apply text-right whitespace-nowrap tabular-nums; }
+    .big { word-spacing: 0.08em; font-stretch: 68%; font-weight: 800; line-height: 0.95; @apply tabular-nums; }
+
+    /* The price card from a market stall: big ringgit, raised sen. Only for prices per kg or per package. */
+    .price { @apply inline-flex shrink-0 items-start rounded-[3px] bg-price px-2 pt-1.5 pb-1 text-ink; font-stretch: 64%; font-weight: 850; line-height: 0.86; font-variant-numeric: tabular-nums; box-shadow: 0 1px 0 #c9a400, 0 3px 6px -2px rgb(21 35 26 / 0.35); }
+    .price .cur { @apply mt-0.5 mr-0.5 text-[0.42em] leading-none; }
+    .price .sen { @apply ml-px text-[0.52em] leading-none; }
+    .price .per { @apply self-end pb-px pl-1 text-[0.4em] leading-none font-semibold; font-stretch: 85%; }
+
+    /* Progress bar */
+    .meter { @apply block h-3 w-full appearance-none overflow-hidden rounded-sm bg-ink/15; }
+    .meter::-webkit-progress-bar { background: transparent; }
+    .meter::-webkit-progress-value { background: var(--color-leaf); }
+    .meter::-moz-progress-bar { background: var(--color-leaf); }
+
+    .count { @apply inline-grid h-5 min-w-5 place-items-center rounded-full bg-price px-1 text-xs font-bold text-ink; }
+
+    /* Pop-ups */
+    dialog::backdrop { background: rgb(11 48 25 / 0.6); }
+    .modal { @apply m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-y-auto rounded-lg bg-white p-0 text-ink shadow-2xl; }
+    .drawer { @apply fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-white p-0 text-ink shadow-2xl; }
+
+    /* Crate labels: small on screen, half an A4 page each on paper. */
+    .print-sheet { display: none; }
+    .label { @apply flex gap-3 rounded-md border-2 border-ink p-3; }
+    .label-qr svg { @apply size-28; }
+    .label-crop { @apply text-xl; }
+    .label-kg { @apply text-3xl; }
+    .label-text { @apply mt-1 text-sm leading-snug; }
+
+    /* Account menu */
+    .menu { @apply absolute right-0 z-40 mt-2 w-64 rounded-md border border-line bg-white p-2 text-ink shadow-xl; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color 0.12s, border-color 0.12s; }
+}
+
+@media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #fff; }
+    body:has(> [data-print]) > *:not([data-print]), dialog { display: none !important; }
+    .print-sheet { display: block !important; }
+    .print-sheet .label { height: 134mm; margin: 0 0 6mm; padding: 6mm; gap: 6mm; align-items: center; break-inside: avoid; border: 1mm solid #000; border-radius: 3mm; }
+    .label:nth-of-type(2n) { break-after: page; margin-bottom: 0; }
+    .label:last-child { break-after: auto; }
+    .label-qr svg { width: 105mm; height: 105mm; }
+    .label-crop { font-size: 30pt; }
+    .label-kg { font-size: 46pt; }
+    .label-text { font-size: 14pt; margin-top: 5mm; }
+}
